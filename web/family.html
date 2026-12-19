@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family view</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><span class="brand">Daily check-in</span><a href="/">Check-in call</a><a href="/family.html" class="here" aria-current="page">Family view</a><a href="/setup.html">Setup</a><a href="/settings.html">Settings</a></nav>
+<script src="theme.js"></script>
+<main>
+  <h1 id="title">Family view</h1>
+  <div class="controls">
+    <label>Period
+      <select id="days">
+        <option value="7">Last 7 days</option>
+        <option value="14">Last 14 days</option>
+        <option value="1">Today</option>
+      </select>
+    </label>
+  </div>
+  <p id="synthetic" class="warn" hidden></p>
+
+  <h2>Flags</h2>
+  <ul id="flags" class="items"></ul>
+
+  <h2>Worth a second look</h2>
+  <p class="hint">After each call a second model compares the record with what was actually said. It never changes the record.</p>
+  <ul id="checks" class="items"></ul>
+
+  <section id="readings" hidden>
+    <h2>Readings</h2>
+    <div id="charts" class="charts"></div>
+  </section>
+
+  <h2>Day by day</h2>
+  <div class="scroll"><table id="grid"></table></div>
+  <p class="hint">Hover a cell to see the patient's own words. "no record" means no check-in happened that day.</p>
+
+  <h2>Also mentioned by the patient</h2>
+  <ul id="other" class="items"></ul>
+
+  <h2>Report for the doctor</h2>
+  <p class="hint">Facts as reported by the patient. You decide whether to send it.</p>
+  <div class="controls" id="docbar">
+    <button id="pdf" class="primary">Save as PDF</button>
+    <button id="share">Share as text</button>
+    <button id="copy">Copy text</button>
+    <button id="telegram">Send to Telegram</button>
+  </div>
+  <p class="hint" id="sharehint">"Send to Telegram" sends it to the family's own linked chat, as a PDF or text (see <a href="/settings.html">Settings</a>); forward it to the doctor from there. For WhatsApp, save the PDF and attach it.</p>
+  <article id="doc" class="doc"></article>
+</main>
+<script src="family.js"></script>
+</body>
+</html>
