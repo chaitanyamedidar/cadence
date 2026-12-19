@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up the check-in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><span class="brand">Daily check-in</span><a href="/">Check-in call</a><a href="/family.html">Family view</a><a href="/setup.html" class="here" aria-current="page">Setup</a><a href="/settings.html">Settings</a></nav>
+<script src="theme.js"></script>
+<main>
+  <h1>Set up the check-in</h1>
+  <p class="hint">Type or dictate what the doctor told you to watch for, or read it from a prescription. You will check the result before anything is saved.</p>
+
+  <section id="current" hidden>
+    <h2>The plan in use now</h2>
+    <div id="cards" class="cards"></div>
+    <p><button id="edit">Edit this plan</button></p>
+  </section>
+
+  <h2>Make a new plan</h2>
+  <div class="form">
+    <label>Patient's name <input id="name" value="Asha"></label>
+    <label>Language of the calls
+      <select id="lang">
+        <option value="en-IN">English</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="mr-IN">मराठी (Marathi)</option>
+      </select>
+    </label>
+    <label>Background (optional)
+      <span class="with-mic"><input id="background" placeholder="e.g. heart failure, lives with her son">
+        <button type="button" class="mic" data-for="background" title="Dictate">🎤</button></span>
+    </label>
+    <label>What the doctor said
+      <span class="with-mic"><textarea id="note" rows="5" placeholder="e.g. Watch for breathlessness and ankle swelling. Flag BP above 150/95. Tell me if she misses her medicines two days in a row."></textarea>
+        <button type="button" class="mic" data-for="note" title="Dictate">🎤</button></span>
+    </label>
+    <div class="controls">
+      <label class="inline">Dictate in
+        <select id="dictlang">
+          <option value="en-IN">English</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="mr-IN">मराठी</option>
+        </select>
+      </label>
+      <button type="button" id="pick">Read a prescription (photo or PDF)</button>
+      <button type="button" id="camera">Scan with the camera</button>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+    </div>
+    <div id="scan" hidden>
+      <video id="video" autoplay playsinline muted></video>
+      <div class="controls"><button type="button" id="snap" class="primary">Take the photo</button>
+        <button type="button" id="cancelscan">Cancel</button></div>
+    </div>
+    <p class="hint">Dictation uses Chrome's speech service. A prescription is sent to Claude to be read and is not saved here.</p>
+    <button id="build" class="primary">Read the note</button>
+  </div>
+  <div id="status" class="state idle" hidden></div>
+
+  <section id="review" hidden>
+    <h2>Check what was understood</h2>
+    <div id="asks" hidden>
+      <p class="hint">The note did not say these. Answer what you know; anything left blank gets no alert.</p>
+      <ul id="questions" class="items"></ul>
+    </div>
+    <ul id="unclear" class="items"></ul>
+    <div class="scroll"><table id="items"></table></div>
+    <p><button id="add">Add an item</button></p>
+    <button id="confirm" class="primary">This is right. Save the plan</button>
+  </section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
