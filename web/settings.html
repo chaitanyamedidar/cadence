@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><span class="brand">Daily check-in</span><a href="/">Check-in call</a><a href="/family.html">Family view</a><a href="/setup.html">Setup</a><a href="/settings.html" class="here" aria-current="page">Settings</a></nav>
+<script src="theme.js"></script>
+<main>
+  <h1>Settings</h1>
+  <p class="hint">Choices the family makes. An alert on one of the doctor's rules is always sent; nothing here can turn that off.</p>
+
+  <h2>Check-ins</h2>
+  <div class="card setting">
+    <label for="every">How often should a check-in happen?</label>
+    <select id="every">
+      <option value="1">Every day</option>
+      <option value="2">Every 2 days</option>
+      <option value="3">Every 3 days</option>
+      <option value="7">Once a week</option>
+    </select>
+    <p class="hint">The app does not phone anyone by itself. This sets when the next check-in shows as due.</p>
+    <p id="due" class="answer"></p>
+  </div>
+
+  <h2>Reports on Telegram</h2>
+  <div class="card setting">
+    <label for="when">When should the full report be sent to the family chat?</label>
+    <select id="when">
+      <option value="off">Never automatically (alerts only)</option>
+      <option value="flagged">Only on a day something is flagged</option>
+      <option value="every_call">After every check-in</option>
+    </select>
+    <label for="format">Send it as</label>
+    <select id="format">
+      <option value="pdf">A PDF file</option>
+      <option value="text">A text message</option>
+    </select>
+    <label for="days">The report covers</label>
+    <select id="days">
+      <option value="7">The last 7 days</option>
+      <option value="14">The last 14 days</option>
+    </select>
+    <p id="telegram" class="hint"></p>
+    <p id="pdfnote" class="hint"></p>
+  </div>
+
+  <div class="controls">
+    <button id="save" class="primary">Save settings</button>
+    <span id="status" class="hint" role="status"></span>
+  </div>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>
