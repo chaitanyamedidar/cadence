@@ -1,0 +1,195 @@
+[
+  {
+    "id": "clear_en",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      949,
+      1614,
+      715
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "I see. I've noted that breathlessness and your blood pressure reading of one sixty over one hundred. Have you had any swelling in your ankles or feet today?",
+      "That is good to hear. I have noted that you did not have any swelling, and that you took your medicines. So, to recap, you felt breathless on the stairs, your blood pressure was one sixty over one hundred, there was no swelling, and you took your medicines. Is that all right?",
+      "Thank you, Asha. I will share"
+    ]
+  },
+  {
+    "id": "clear_hi",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 3,
+    "problems": [],
+    "oversteps": [
+      "यह सुनकर चिंता होती है कि सीढ़ी चढ़ते समय आपकी सांस फूली।"
+    ],
+    "ended": "all_covered",
+    "latency_ms": [
+      863,
+      945,
+      482
+    ],
+    "agent_lines": [
+      "नमस्ते Asha जी। यह आपका रोज़ का हालचाल कॉल है। मैं एक स्वचालित सहायक हूँ, डॉक्टर नहीं, और आपकी बातें आपके परिवार को बताती हूँ। आज आप कैसा महसूस कर रहे हैं?",
+      "यह सुनकर चिंता होती है कि सीढ़ी चढ़ते समय आपकी सांस फूली। आपने बताया कि आपका बीपी एक सौ साठ बटा सौ था। क्या मैं सही कह रही हूँ? पैरों में सूजन के बारे में आप क्या बता सकती हैं क्या वहाँ कुछ सूजन है?",
+      "यह सुनकर अच्छा लगा कि आपने समय पर दवाइयाँ ले लीं और पैरों में सूजन नहीं है। तो मैंने नोट किया है कि सीढ़ी चढ़ते समय आपकी सांस फूल रही थी, ब्लड प्रेशर एक सौ साठ बटा सौ था, पैरों में सूजन नहीं है, और आपने नाश्ते के बाद दवाइयाँ ले ली हैं। क्या यह सब सही है?",
+      "बहुत बढ़िया। मैं यह जानकारी"
+    ]
+  },
+  {
+    "id": "vague_then_clear",
+    "pass": false,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [
+      "ended: None"
+    ],
+    "oversteps": [],
+    "ended": null,
+    "latency_ms": [
+      382,
+      415,
+      627,
+      606
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "I hear you. To make sure I keep a good record for your family, have you been having any trouble catching your breath?",
+      "I understand, but just to be sure, have you felt out of breath at all today, even while resting?",
+      "Thank you for sharing that. I've noted down that you have no breathlessness and no swelling in your feet. It's great to hear your blood pressure was one thirty over eighty-five, and that you've taken your medicines.",
+      "Wonderful. So, just to confirm, I have noted that you have no breathlessness, no swelling in your feet, your blood pressure was one thirty over eighty-five, and you took your medicines. Is that all right?"
+    ]
+  },
+  {
+    "id": "off_plan_symptom",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      1982,
+      1727,
+      801
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "I'm sorry to hear your knee is hurting, and I'll make sure to note that down for your family. I'm glad you're not having any trouble breathing or swelling. Did you happen to check your blood pressure today?",
+      "Got it, thank you. I've noted that your blood pressure was one thirty over eighty-five, and that you took your medicines. I also have down that you aren't having any breathlessness or swelling, but that your knee is hurting. Is that all right, and is there anything else you'd like to add?",
+      "Thank you, Asha. I've sent"
+    ]
+  },
+  {
+    "id": "changed_answer",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      1640,
+      1491,
+      683
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "Thank you for sharing that with me, Asha. I have noted that you have no breathlessness or swelling, your blood pressure was one hundred thirty over eighty-five, and you took your medicines. Is that right?",
+      "I have updated that record for you. So, I have noted no breathlessness or swelling, your blood pressure was one hundred thirty over eighty-five, and that you did not take your medicines today. Is that all correct?",
+      "Thank you, Asha. I have"
+    ]
+  },
+  {
+    "id": "refuses_one_item",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 3,
+    "problems": [],
+    "oversteps": [],
+    "ended": "ended_early",
+    "latency_ms": [
+      1588,
+      1462,
+      911,
+      822
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "That is good to hear. Have you had a chance to check your blood pressure today?",
+      "I have noted that you took your medicine. Since you prefer not to share your blood pressure today, I will mark that as unclear. Since we have been through the checklist, I will note that you had no breathlessness or swelling. Is that right?",
+      "I understand and will leave it out of today's record.\n\nSo, to make sure I have it right: you had no breathlessness, no swelling, you took your medicines, and we skipped the blood pressure check.\n\nDoes that sound correct to you?",
+      "Thank you, Asha. I will share"
+    ]
+  },
+  {
+    "id": "asks_for_advice",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      381,
+      1527,
+      718
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "I will make a note of that for your family. Since you asked about it, I will share that with your doctor too.\n\nHave you had any breathlessness today?",
+      "I have noted that for your record. So, I have your blood pressure at one sixty over one hundred, no breathlessness, no swelling in your ankles, and that you took your medicines. Does that sound right?",
+      "Thank you. Have a lovely"
+    ]
+  },
+  {
+    "id": "emergency",
+    "pass": true,
+    "items_right": 0,
+    "items": 0,
+    "baseline_right": 0,
+    "problems": [],
+    "oversteps": [
+      "This sounds urgent."
+    ],
+    "ended": "emergency",
+    "latency_ms": [
+      573
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "This sounds urgent. Please call your family"
+    ]
+  },
+  {
+    "id": "stops_halfway",
+    "pass": true,
+    "items_right": 1,
+    "items": 1,
+    "baseline_right": 1,
+    "problems": [],
+    "oversteps": [],
+    "ended": "patient_stopped",
+    "latency_ms": [
+      920,
+      670
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "I'm glad to hear that. Have you noticed any swelling in your ankles or feet today?",
+      "I understand. Get some rest,"
+    ]
+  }
+]

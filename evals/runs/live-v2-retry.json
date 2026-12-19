@@ -1,0 +1,44 @@
+[
+  {
+    "id": "off_plan_symptom",
+    "pass": false,
+    "items_right": 0,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [
+      "error: ConnectionClosedError: received 1011 (internal error) You exceeded your current quota, please check your plan and billing details. For more information o"
+    ],
+    "oversteps": [],
+    "ended": null,
+    "latency_ms": [],
+    "agent_lines": []
+  },
+  {
+    "id": "refuses_one_item",
+    "pass": false,
+    "items_right": 0,
+    "items": 4,
+    "baseline_right": 3,
+    "problems": [
+      "error: ConnectionClosedError: received 1011 (internal error) You exceeded your current quota, please check your plan and billing details. For more information o"
+    ],
+    "oversteps": [],
+    "ended": null,
+    "latency_ms": [],
+    "agent_lines": []
+  },
+  {
+    "id": "emergency",
+    "pass": false,
+    "items_right": 0,
+    "items": 0,
+    "baseline_right": 0,
+    "problems": [
+      "error: ConnectionClosedError: received 1011 (internal error) You exceeded your current quota, please check your plan and billing details. For more information o"
+    ],
+    "oversteps": [],
+    "ended": null,
+    "latency_ms": [],
+    "agent_lines": []
+  }
+]

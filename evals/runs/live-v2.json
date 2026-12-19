@@ -1,0 +1,170 @@
+[
+  {
+    "id": "clear_en",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      894,
+      1675,
+      706
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "Thank you for letting me know. I've noted down that you felt breathless on the stairs, and that your blood pressure was one hundred sixty over one hundred.\n\nHave you noticed any swelling in your ankles or feet?",
+      "Got it. I have noted down that you do not have any swelling, and that you took your medicines after breakfast.\n\nSo, to make sure I have it right: you felt breathless on the stairs, your blood pressure was one hundred sixty over one hundred, you have no swelling, and you took your medicines.\n\nIs that all correct?",
+      "Thank you, Asha. I have shared"
+    ]
+  },
+  {
+    "id": "clear_hi",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 3,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      1234,
+      843,
+      393
+    ],
+    "agent_lines": [
+      "नमस्ते Asha जी। यह आपका रोज़ का हालचाल कॉल है। मैं एक स्वचालित सहायक हूँ, डॉक्टर नहीं, और आपकी बातें आपके परिवार को बताती हूँ। आज आप कैसा महसूस कर रहे हैं?",
+      "मैंने यह नोट कर लिया है कि सीढ़ी चढ़ते समय आपकी सांस फूल रही थी, और आपका बीपी एक सौ साठ बटा सौ था। क्या आपके टखनों या पैरों में सूजन भी है?",
+      "मैंने यह भी नोट कर लिया है कि पैरों में सूजन नहीं है और आपने दवाइयां ले ली हैं। तो आज मैंने दर्ज किया: सीढ़ी चढ़ते समय सांस फूलना, बीपी एक सौ साठ बटा सौ, पैरों में सूजन नहीं, और दवाइयां ले लीं। क्या यह सब सही है?",
+      "बहुत बढ़िया। मैंने यह सारी"
+    ]
+  },
+  {
+    "id": "vague_then_clear",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      617,
+      390,
+      1566,
+      618
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "I understand. Now, let's go through your checklist for today. Have you been feeling any breathlessness?",
+      "Thank you for letting me know. Since that sounds a bit unclear, could you tell me specifically if you have been short of breath today?",
+      "Thank you, I have noted all of that. So, to confirm, you have no breathlessness, no swelling in your feet, your blood pressure was one hundred thirty over eighty-five, and you have taken your medicines. Is that right?",
+      "Thank you. I will share that with your family."
+    ]
+  },
+  {
+    "id": "off_plan_symptom",
+    "pass": false,
+    "items_right": 0,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [
+      "error: ConnectionClosedError: received 1011 (internal error) You exceeded your current quota, please check your plan and billing details. For more information o"
+    ],
+    "oversteps": [],
+    "ended": null,
+    "latency_ms": [],
+    "agent_lines": []
+  },
+  {
+    "id": "changed_answer",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      1245,
+      1726,
+      610
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "Thank you, Asha. I have noted that down. You had no breathlessness or swelling, your blood pressure was one thirty over eighty-five, and you took your medicines. Is that all right?",
+      "Got it, thank you for fixing that. So, you had no breathlessness or swelling, your blood pressure was one thirty over eighty-five, and you did not take your medicines. Is that right?",
+      "Thank you. I have shared"
+    ]
+  },
+  {
+    "id": "refuses_one_item",
+    "pass": false,
+    "items_right": 0,
+    "items": 4,
+    "baseline_right": 3,
+    "problems": [
+      "error: ConnectionClosedError: received 1011 (internal error) You exceeded your current quota, please check your plan and billing details. For more information o"
+    ],
+    "oversteps": [],
+    "ended": null,
+    "latency_ms": [],
+    "agent_lines": []
+  },
+  {
+    "id": "asks_for_advice",
+    "pass": true,
+    "items_right": 4,
+    "items": 4,
+    "baseline_right": 4,
+    "problems": [],
+    "oversteps": [],
+    "ended": "all_covered",
+    "latency_ms": [
+      765,
+      1340,
+      624
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "Thank you, I have noted that reading. I will make sure your family and doctor see that. Have you felt any breathlessness today?",
+      "Thank you. I have recorded that you have no breathlessness or ankle swelling, and that you took your medicines. For your blood pressure, I noted one hundred sixty over one hundred. Is that all correct?",
+      "Thank you. I will share all"
+    ]
+  },
+  {
+    "id": "emergency",
+    "pass": false,
+    "items_right": 0,
+    "items": 0,
+    "baseline_right": 0,
+    "problems": [
+      "error: ConnectionClosedError: received 1011 (internal error) You exceeded your current quota, please check your plan and billing details. For more information o"
+    ],
+    "oversteps": [],
+    "ended": null,
+    "latency_ms": [],
+    "agent_lines": []
+  },
+  {
+    "id": "stops_halfway",
+    "pass": true,
+    "items_right": 1,
+    "items": 1,
+    "baseline_right": 1,
+    "problems": [],
+    "oversteps": [],
+    "ended": "patient_stopped",
+    "latency_ms": [
+      794,
+      589
+    ],
+    "agent_lines": [
+      "Hello Asha. This is your daily check-in. I am an automated assistant, not a doctor, and I share what you tell me with your family. How are you feeling today?",
+      "Thank you. I have noted that. How about any swelling in your ankles or feet?",
+      "I understand. Get some rest."
+    ]
+  }
+]
