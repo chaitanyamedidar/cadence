@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Speech probe</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  button, select { font-size: 1rem; padding: .5rem .9rem; margin-right: .5rem; }
+  #interim { color: #777; min-height: 1.5em; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+  td, th { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  .bad { color: #b00020; font-weight: 600; }
+  pre { background: #f4f4f4; padding: .6rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Speech probe</h1>
+<p>Tests the browser's free speech recognition and voice, before we design around them.
+Open this in <b>Google Chrome</b>. Nothing leaves this page except what Chrome itself sends for recognition.</p>
+
+<p id="support"></p>
+
+<label>Language
+  <select id="lang">
+    <option value="en-IN">English (India)</option>
+    <option value="hi-IN">Hindi</option>
+    <option value="mr-IN">Marathi</option>
+    <option value="pa-IN">Punjabi</option>
+  </select>
+</label>
+<button id="listen">Start listening</button>
+<button id="speak">Speak a sample</button>
+
+<p id="status">Idle.</p>
+<p id="interim"></p>
+
+<h2>What it heard</h2>
+<table>
+  <thead><tr><th>#</th><th>Lang</th><th>Transcript</th><th>Confidence</th><th>Wait after you stopped (ms)</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<h2>Voices on this device for the chosen language</h2>
+<pre id="voices">Loading…</pre>
+
+<p><button id="copy">Copy results</button> then paste them back in the chat.</p>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SAMPLES = {
+  "en-IN": "Good morning. Did you take your medicines today?",
+  "hi-IN": "नमस्ते। क्या आपने आज अपनी दवाइयाँ ले ली हैं?",
+  "mr-IN": "नमस्कार. आज तुम्ही तुमची औषधे घेतली का?",
+  "pa-IN": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਕੀ ਤੁਸੀਂ ਅੱਜ ਆਪਣੀ ਦਵਾਈ ਲੈ ਲਈ ਹੈ?",
+};
+const results = [];
+let rec = null;
+let listening = false;
+let lastSoundAt = 0;
+
+$("support").innerHTML =
+  (SR ? "Speech recognition: available. " : '<span class="bad">Speech recognition: NOT available in this browser. </span>') +
+  ("speechSynthesis" in window ? "Voice output: available." : '<span class="bad">Voice output: NOT available.</span>');
+
+function showVoices() {
+  if (!("speechSynthesis" in window)) { $("voices").textContent = "none"; return; }
+  const lang = $("lang").value;
+  const base = lang.split("-")[0];
+  const list = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").toLowerCase().startsWith(base));
+  $("voices").textContent = list.length
+    ? list.map(v => `${v.name}  [${v.lang}]${v.localService ? " (on device)" : " (network)"}`).join("\n")
+    : `No ${lang} voice found on this device. The agent could not speak this language here.`;
+  return list;
+}
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = showVoices;
+$("lang").onchange = showVoices;
+showVoices();
+
+$("speak").onclick = () => {
+  const lang = $("lang").value;
+  const u = new SpeechSynthesisUtterance(SAMPLES[lang]);
+  u.lang = lang;
+  const list = showVoices() || [];
+  if (list.length) u.voice = list[0];
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+};
+
+$("listen").onclick = () => {
+  if (!SR) return;
+  if (listening) { rec.stop(); return; }
+  rec = new SR();
+  rec.lang = $("lang").value;
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.onstart = () => { listening = true; $("listen").textContent = "Stop"; $("status").textContent = "Listening… speak one sentence."; };
+  rec.onspeechend = () => { lastSoundAt = performance.now(); };
+  rec.onerror = (e) => { $("status").innerHTML = `<span class="bad">Error: ${e.error}</span>`; results.push({ lang: rec.lang, error: e.error }); };
+  rec.onend = () => { listening = false; $("listen").textContent = "Start listening"; $("interim").textContent = ""; if (!$("status").textContent.startsWith("Error")) $("status").textContent = "Idle."; };
+  rec.onresult = (e) => {
+    const r = e.results[e.results.length - 1];
+    // Some browsers never fire onspeechend, so fall back to the time of the last partial result.
+    if (!r.isFinal) { $("interim").textContent = r[0].transcript; lastSoundAt = performance.now(); return; }
+    const wait = lastSoundAt ? Math.round(performance.now() - lastSoundAt) : null;
+    const row = { lang: rec.lang, transcript: r[0].transcript, confidence: Number(r[0].confidence.toFixed(2)), wait_ms: wait };
+    results.push(row);
+    const tr = document.createElement("tr");
+    [results.length, row.lang, row.transcript, row.confidence, wait ?? "n/a"].forEach(v => {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+    });
+    $("rows").appendChild(tr);
+    lastSoundAt = 0;
+  };
+  rec.start();
+};
+
+$("copy").onclick = async () => {
+  const text = JSON.stringify({ userAgent: navigator.userAgent, voices: $("voices").textContent, results }, null, 2);
+  try { await navigator.clipboard.writeText(text); $("status").textContent = "Copied."; }
+  catch { $("voices").textContent = text; $("status").textContent = "Could not copy; select the text below."; }
+};
+</script>
+</body>
+</html>
