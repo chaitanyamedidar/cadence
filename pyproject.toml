@@ -1,0 +1,22 @@
+[project]
+name = "checkin-agent"
+version = "0.1.0"
+description = "Daily check-in voice agent for patients at home"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "python-dotenv",
+    "google-genai>=3.11.1",
+    "websockets>=17.4",
+    "httpx>=0.29.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
