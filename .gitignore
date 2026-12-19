@@ -8,3 +8,5 @@ logs/
 evals/tmp/
 .pytest_cache/
 *.pdf
+AGENTS.md
+.claude/

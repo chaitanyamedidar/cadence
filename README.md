@@ -101,32 +101,42 @@ decides when a call may end. Design and the choices behind it: `docs/blueprint.m
 
 ## Known limits
 
-- **No dialler.** The app does not phone anyone. The frequency setting only shows when the next
-  check-in is due.
-- **The PDF needs Edge or Chrome on the machine running the server.** The server asks the browser
-  to print the report page. Without one, the report is sent as text instead.
-- **Not for emergencies.** It says a fixed line telling the patient to call for help, then stops.
-- **Replies are not checked before they are spoken.** The model is instructed not to advise, and
-  the after-call check reports it if it did, but it cannot be stopped mid-sentence.
+Most of these are cuts made to fit the time, not walls. Where there is a known way to close one, it
+is named.
+
+- **Early warning, not emergency response.** The point is to catch slow changes days before they
+  become an emergency. If the patient says something that sounds urgent, the agent tells them to
+  call for help, ends the call and alerts the family. It does not call an ambulance or anyone else.
+- **No dialler.** A check-in starts from the web page; the app does not phone the patient. This was
+  a time cut. A telephony service such as Twilio can place the call and connect it to the same
+  agent. Until then the frequency setting only shows when the next check-in is due.
+- **A "call" is a browser page, for one patient, with no sign-in.** Saving a plan in Setup replaces
+  the current one (`scripts/seed_demo.py` puts the demo back). Several patients and logins are the
+  next step, not a redesign.
+- **Replies are not checked before they are spoken.** The model is instructed not to advise, and an
+  after-call check reports it if it did, but speech cannot be stopped mid-sentence. In my own calls
+  and the scripted ones on the final prompt it did not advise.
 - **No spoken read-back.** The agent says "it is on the screen" instead of reciting the answers,
   to keep calls short. A patient with no screen cannot catch a wrong record that way. Numbers are
   still said back when given.
+- **The PDF report needs Edge or Chrome on the machine running the server.** The server asks that
+  browser to print the report page, so the file always matches the page. Without one, the report
+  is sent as text. A hosted version would bundle a headless browser.
 - **Dictation on the Setup page is Chrome's speech service**, not Whisper. It is free and needs no
   install, but the audio goes to Google and it only works in Chrome.
 - **Prescription reading is meant for printed or typed pages**, scanned or photographed. It was
-  tested on one made-up page in four forms (image and PDF; clean, and a grey, blurred low-resolution
-  scan). Handwriting is not a goal and was not tested. The text always lands in a box for the family to check first; the
-  file itself is sent to Claude and not stored. A weight rule like "2 kg in 3 days" is reported
-  as "please check", because the alert rules cannot compare days yet.
-- **Telegram alerts are one-way and not end-to-end encrypted.** They carry the patient's first name
-  and the flagged reading. They were tested against a fake Telegram only until a bot is linked.
-  Without a token nothing is sent and the flag still shows on the family page.
-- **A "call" is a browser page**, not a phone call. One patient only. No sign-in.
-- **Audio goes to ElevenLabs (or Google).** No real patient data has been used; this would need
-  consent, a data agreement and encryption before any real use.
-- **Marathi is untested** on ElevenLabs. Hindi and English were tested.
-- **Small evidence.** 9 scripted scenarios and 5 audit cases, run once or twice. Treat the
-  numbers as indicative.
-- **Gemini's free tier ran out** after about 15 calls in ten minutes and stayed blocked.
-- **The Setup page replaces the demo plan**; rerun `scripts/seed_demo.py` to restore it.
-- **Logs** hold ids, counts and timings only. Transcripts live in `data/`, which is not committed.
+  tested on one made-up page in four forms (image and PDF; clean, and a grey, blurred scan).
+  Handwriting is not a goal and was not tested. The text always lands in a box for the family to
+  check first; the file is sent to Claude and not stored.
+- **Telegram messages are not end-to-end encrypted.** They are encrypted in transit (HTTPS), but
+  Telegram's servers can read bot messages, and they carry the patient's first name and the
+  flagged reading. For real use the message should say only "there is a new alert" and link to a
+  signed-in page, with the records encrypted on disk under a managed key.
+- **Audio goes to ElevenLabs (or Google), and records sit in plain files.** No real patient records
+  from a clinic were used. Real use needs consent, a data agreement with each provider and
+  encryption at rest.
+- **Evidence is small.** English, Hindi and Marathi were each tried in real spoken calls by me and
+  by my mother. The scripted checks (9 call scenarios, 5 audit cases) were run once or twice, and
+  the call scenarios ran on the backup voice engine, not the final one. Treat the numbers as
+  indicative.
+- **The backup voice (Gemini) is on a free tier** that ran out after about 15 calls in ten minutes.
