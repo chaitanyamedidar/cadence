@@ -1,4 +1,6 @@
 # Daily check-in voice agent
+<img width="1916" height="932" alt="Recording 2025-12-23 173552" src="https://github.com/user-attachments/assets/08675e6c-f48b-4e3f-83a6-968d83afaf80" />
+
 
 A voice agent that phones a patient at home once a day, asks the few things their doctor said to
 watch, and keeps a record the family can act on.
