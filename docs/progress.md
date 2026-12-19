@@ -1,46 +1,40 @@
 # Progress
 
 Project: daily check-in voice agent for patients at home (Comsync FDE intern task, Option 1).
-Budget: 6 hours. Used: about 6 h of building, spread over a longer evening and night with breaks (see docs/note.md).
-2026-12-19: demo is now a researched heart failure profile (6 items, weight in). New rule `rise` (up by X within N days) in app/flags.py; BP and weight charts on Family view and doctor report; Setup table fits without sideways scroll; 44 tests pass. Earlier test calls moved to data/patients/demo/records_archive. Open: palette choice, Telegram PDF + settings, tester session and video.
-2026-12-19 (later): Settings page (check-in frequency as a 'due' line, report to Telegram never / when flagged / every call, PDF or text) and 'Send to Telegram' on the Family view. PDF = headless Edge/Chrome printing the report page (app/pdf.py), text fallback. 48 tests pass; PDF made for real (2 pages); no real Telegram send of a report yet.
+Time: budget 6 h; about 6 h of building (session logs, pauses over 20 min left out), spread over 18 Dec 5:30 pm to 19 Dec 6:30 am with long breaks. Stated in `docs/note.md`.
+State on 2026-12-20: built, committed and pushed. Repo `chaitanyamedidar/cadence` (private), branch `main`, 13 commits.
 
 ## Done (with evidence)
-- Requirements `docs/requirements.md`; blueprint `docs/blueprint.md` (Revision 3 approved).
-- Voice call: ElevenLabs + Claude Haiku (default), Gemini Live (second). `app/eleven.py`,
-  `app/live.py`, `web/live.js`. Chaitanya verified spoken calls on both; latest: "Ending works".
-- Flags, report, family page, seeded synthetic history (slice 2, ok'd).
-- Care plan from doctor's sentence + family confirm (slice 3, ok'd).
-- After-call audit, 5/5 hand-labelled cases (slice 4, ok'd).
-- Scripted eval, 1 ITERATE round: `evals/results.jsonl` (v1 8/9, v2 6/9 with 3 quota errors).
-- Setup page: dictation (Chrome speech), prescription photo/scan/PDF read by Claude, a question per
-  item, plan cards. `scripts/try_read.py` on a made-up sample: 5 items, BP above 150/95. NOT yet
-  checked by Chaitanya (mic, camera and file picker need his hands).
-- Family page: formatted doctor report, Save as PDF, share as text. Voice picker renamed.
-- Telegram alerts (`app/notify.py`, hook in `live.end_live`): bot linked to Chaitanya's chat
-  (`data/telegram.json`); he confirmed the test message arrived. An alert from a real call is not
-  yet seen.
-- Setup: clarifying questions for what the note left out (typed answers fill the row, no second
-  model call), number boxes per field, "Edit this plan". Tried on a vague note: 3 questions.
-- `uv run pytest -q` -> 42 passed.
-- WRAP drafts: `README.md`, `docs/note_draft.md`, `docs/verify_checklist.md`, `.env.example`.
+- Voice call on ElevenLabs (Claude Haiku replies), Gemini Live as backup. Fixed workflow, three tools,
+  code owns the checklist. Real spoken calls in English, Hindi and Marathi by Chaitanya, his mother, his sister.
+- Setup: typed, dictated or scanned prescription to a typed plan, clarifying questions, human approval.
+  Saving a plan keeps the id of an item whose label is unchanged (`store.keep_ids`).
+- Rules in code (`app/flags.py`), including `rise` (up by X within N days). Family view with BP and
+  weight charts, doctor report, after-call audit.
+- Telegram alerts; report to Telegram as PDF (`app/pdf.py`, headless Edge or Chrome) with text fallback;
+  Settings page (check-in frequency as a "due" line, report never / when flagged / every call).
+- Demo: researched heart failure profile, 6 items, 5 made-up days (`scripts/seed_demo.py`).
+- `uv run pytest -q` gives 49 passed. Docs: `README.md`, `docs/note.md`, `docs/prompts.md`.
+- Video recorded by Chaitanya; Loom link and image are in the README.
 
-## Not done (see docs/verify_checklist.md)
-1. Tester session (a person other than Chaitanya) and the video. Only unmet must-have.
-2. Scenario check on ElevenLabs / prompt live-v3 (would spend credits; not run).
-3. Marathi on ElevenLabs. 4. git init, private repo. 5. EXPLAIN mode walkthrough.
-
-## Open decisions
-- Asked for, not built (verdicts given 2026-12-19): send report to Telegram as PDF, and a settings
-  section (how often to call, report every call or only on flags, PDF or text).
-- ITERATE round 1 (no worry/relief wording): recommended keep; Chaitanya has not said keep or revert.
-- Delete the unused ElevenLabs agent `checkin-en` (id ending 0558)? Needs his say-so.
-- Camera photo of BP monitor: verdict Adapt, deferred to "next week" in the note.
+## Open
+1. README line 6 says the agent "phones a patient". It does not; the call starts from a web page.
+2. `docs/note.md`: confirm which call the "not sure, then no" medicines correction happened in
+   (a Marathi call on 19 Dec is recorded missed, a Hindi one taken).
+3. Add the reviewer as collaborator on the private repo; check the Loom link opens when signed out.
+4. Not proven by a run: a real report send to Telegram, the automatic send after a call, the scenario
+   eval on ElevenLabs and prompt `live-v3`, Setup's camera capture.
+5. Palette: two are switchable through the temporary `web/theme.js`; none chosen.
+6. Unused ElevenLabs agent `checkin-en` (id ending 0558) still exists; deleting it needs his say-so.
+7. Older versions of this file and `verify_checklist.md` in history still mention the path
+   `docs/note_draft.md` (the file itself is gone from history).
+8. `docs/verify_checklist.md` predates the last day's work. EXPLAIN-mode walkthrough not done.
 
 ## Notes for the next session
-- Server: `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000` (no auto-reload: it hung;
-  restart by hand after code changes, and that interrupts any call in progress).
-- Gemini free quota was exhausted on 2026-12-18; do not run `scripts/eval_live.py` casually.
-- Each ElevenLabs probe call costs about a minute of his credits. Ask before running several.
-- `.env` holds ANTHROPIC, GEMINI and ELEVENLABS keys. Never print values. Nothing committed.
-- Tests must not reach real services: `tests/test_eleven.py` blocks the key on purpose.
+- Server: `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000`. No auto-reload: restart by hand
+  after Python changes (that cuts any call in progress); static files need Ctrl+Shift+R.
+- Saving a plan in Setup replaces the demo plan; `uv run python scripts/seed_demo.py` restores it,
+  and `--archive-calls` also moves real test calls into `records_archive/`.
+- Each ElevenLabs call spends credits; Gemini's free tier ran out on 18 Dec. Ask before running several.
+- Tests must never reach real services (`tests/conftest.py` blocks Telegram, `test_eleven.py` the key).
+- `.env`, `data/`, `logs/`, PDFs, `AGENTS.md` and `.claude/` are ignored and must stay out of git.

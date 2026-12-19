@@ -14,9 +14,9 @@ Met = shown by a run in this session. "Chaitanya" = he checked it by hand and sa
 
 | Item | Status | Evidence |
 |---|---|---|
-| Video under 5 minutes, or live link | **Missing** | Outline in `docs/note_draft.md`. Needs the tester |
+| Video under 5 minutes, or live link | **Missing** | Outline in `docs/note.md`. Needs the tester |
 | Code, prompts, configs | Partial | All in this folder. Not a git repo yet; nothing committed |
-| Short note in his own words | Partial | Draft in `docs/note_draft.md`; the tester section is his to write |
+| Short note in his own words | Partial | Draft in `docs/note.md`; the tester section is his to write |
 
 ## Acceptance checks from `docs/requirements.md`
 
