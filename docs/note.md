@@ -120,6 +120,11 @@ it alone. What their calls changed in my plan is the next section's first item.
   help, ends the call and alerts the family. It does not call anyone. The product is early
   warning, days before an emergency, and should not be mistaken for emergency response.
 - **Replies are not checked before they are spoken.** The check happens after the call.
+- **The checklist on the call screen stays in English.** In a Hindi or Marathi call the agent
+  speaks the patient's language, but the screen still shows the item names and "yes", "no" and
+  "unclear" in English. The agent tells the patient their answers are on the screen, so a patient
+  who does not read English cannot check them there. I did not get to this in the 6 hours. The fix
+  is to keep a translated name with each plan item and to translate the three answer words.
 
 ## With one more week
 
